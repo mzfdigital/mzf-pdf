@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MZF PDF — Kullanım Koşulları / Terms of Use</title>
+  <title>MZF PDF — Terms of Use</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -22,12 +22,22 @@
       padding: 24px 16px;
     }
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 28px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
     }
     .badge {
       display: inline-block;
@@ -39,10 +49,29 @@
       font-size: 13px;
       font-weight: 600;
     }
-    h1 { margin: 8px 0 16px; font-size: 26px; }
+    .lang-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lang-switch button {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    h1 { margin: 8px 0 4px; font-size: 25px; }
     h2 { margin-top: 22px; font-size: 18px; color: #ff8585; }
     p { color: var(--muted); }
-    a { color: #ff7b7b; }
     .footer {
       margin-top: 32px;
       padding-top: 16px;
@@ -50,29 +79,183 @@
       font-size: 14px;
       color: var(--muted);
     }
+    a { color: #ff7b7b; }
   </style>
 </head>
 <body>
   <div class="container">
-    <span class="badge">MZF PDF • MZF Digital</span>
-    <h1>Kullanım Koşulları / Terms of Use</h1>
-    <p><strong>Son Güncelleme:</strong> 3 Aralık 2026</p>
+    <div class="topbar">
+      <div>
+        <span class="badge">MZF PDF • MZF Digital</span>
+        <h1 id="page-title">Kullanım Koşulları</h1>
+      </div>
+      <div class="lang-switch">
+        <button data-lang="tr" onclick="setLang('tr')">TR</button>
+        <button data-lang="en" onclick="setLang('en')">EN</button>
+        <button data-lang="es" onclick="setLang('es')">ES</button>
+        <button data-lang="pt" onclick="setLang('pt')">PT</button>
+        <button data-lang="de" onclick="setLang('de')">DE</button>
+        <button data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button data-lang="ar" onclick="setLang('ar')">AR</button>
+        <button data-lang="hi" onclick="setLang('hi')">HI</button>
+      </div>
+    </div>
 
-    <h2>1. Kapsam</h2>
-    <p>MZF PDF uygulamasını kullanarak bu kullanım koşullarını kabul etmiş sayılırsınız. Uygulama, kişisel ve genel PDF belgelerini hızlı ve sade şekilde görüntülemek amacıyla sunulmaktadır.</p>
-
-    <h2>2. Sorumluluk Sınırı</h2>
-    <p>Uygulama "olduğu gibi" sunulmaktadır. Cihazınızdaki dosyaların yedeklenmesi veya üçüncü taraf kaynaklardan indirilen PDF içeriklerinin doğruluğu kullanıcının sorumluluğundadır.</p>
-
-    <h2>3. Reklam ve Satın Alma</h2>
-    <p>Ücretsiz kullanımda reklamlar yer alabilir; uygulama içi satın alma seçenekleri Google Play üzerinden yönetilir.</p>
-
-    <h2>4. İletişim</h2>
-    <p>Destek ve iletişim için: <a href="mailto:muzafferozdemir96@gmail.com">muzafferozdemir96@gmail.com</a></p>
+    <div id="terms-body"></div>
 
     <div class="footer">
-      © 2026 MZF Digital — <a href="./privacy-policy.html">Gizlilik Politikası / Privacy Policy</a>
+      © 2026 MZF Digital — <a id="privacy-link" href="./privacy-policy.html">Gizlilik Politikası</a>
     </div>
   </div>
+
+  <script>
+    const translations = {
+      tr: {
+        dir: "ltr",
+        title: "Kullanım Koşulları",
+        privacy: "Gizlilik Politikası",
+        html: `
+          <p><strong>Son Güncelleme:</strong> 3 Aralık 2026</p>
+          <h2>1. Kapsam</h2>
+          <p>MZF PDF uygulamasını kullanarak bu kullanım koşullarını kabul etmiş sayılırsınız. Uygulama, PDF belgelerini cihazınızda hızlı ve sade şekilde görüntülemek amacıyla sunulmaktadır.</p>
+          <h2>2. Sorumluluk Sınırı</h2>
+          <p>Uygulama "olduğu gibi" sunulmaktadır. Cihazınızdaki dosyaların yedeklenmesi ve açtığınız belgelerin içeriği kullanıcının sorumluluğundadır.</p>
+          <h2>3. Reklam ve Satın Alma</h2>
+          <p>Ücretsiz kullanımda reklamlar gösterilebilir; reklam kaldırma veya abonelik işlemleri Google Play Billing kurallarına tabidir.</p>
+          <h2>4. İletişim</h2>
+          <p>Destek için: <a href="mailto:muzafferozdemir96@gmail.com">muzafferozdemir96@gmail.com</a></p>
+        `
+      },
+      en: {
+        dir: "ltr",
+        title: "Terms of Use",
+        privacy: "Privacy Policy",
+        html: `
+          <p><strong>Last Updated:</strong> December 3, 2026</p>
+          <h2>1. Scope</h2>
+          <p>By using MZF PDF, you agree to these Terms of Use. The application is provided to view PDF documents quickly and cleanly on your device.</p>
+          <h2>2. Limitation of Liability</h2>
+          <p>The app is provided "as is". Backing up your local files and verifying the content of documents you open remain your responsibility.</p>
+          <h2>3. Ads and Purchases</h2>
+          <p>The free version may display advertisements; ad removal and in-app purchases are governed by Google Play Billing terms.</p>
+          <h2>4. Contact</h2>
+          <p>Support: <a href="mailto:muzafferozdemir96@gmail.com">muzafferozdemir96@gmail.com</a></p>
+        `
+      },
+      es: {
+        dir: "ltr",
+        title: "Términos de Uso",
+        privacy: "Política de Privacidad",
+        html: `
+          <p><strong>Última actualización:</strong> 3 de diciembre de 2026</p>
+          <h2>1. Alcance</h2>
+          <p>Al utilizar MZF PDF, aceptas estos Términos de Uso. La aplicación se ofrece para visualizar documentos PDF de forma rápida y sencilla en tu dispositivo.</p>
+          <h2>2. Limitación de responsabilidad</h2>
+          <p>La aplicación se proporciona "tal cual". La copia de seguridad de tus archivos locales es responsabilidad del usuario.</p>
+          <h2>3. Anuncios y compras</h2>
+          <p>La versión gratuita puede mostrar anuncios; las compras dentro de la aplicación se rigen por Google Play Billing.</p>
+          <h2>4. Contacto</h2>
+          <p>Soporte: <a href="mailto:muzafferozdemir96@gmail.com">muzafferozdemir96@gmail.com</a></p>
+        `
+      },
+      pt: {
+        dir: "ltr",
+        title: "Termos de Uso",
+        privacy: "Política de Privacidade",
+        html: `
+          <p><strong>Última atualização:</strong> 3 de dezembro de 2026</p>
+          <h2>1. Escopo</h2>
+          <p>Ao usar o MZF PDF, você concorda com estes Termos de Uso. O aplicativo é fornecido para visualizar documentos PDF de forma rápida e simples no seu dispositivo.</p>
+          <h2>2. Limitação de responsabilidade</h2>
+          <p>O aplicativo é fornecido "como está". O backup de seus arquivos locais é de responsabilidade do usuário.</p>
+          <h2>3. Anúncios e compras</h2>
+          <p>A versão gratuita pode exibir anúncios; as compras no aplicativo seguem as regras do Google Play Billing.</p>
+          <h2>4. Contato</h2>
+          <p>Suporte: <a href="mailto:muzafferozdemir96@gmail.com">muzafferozdemir96@gmail.com</a></p>
+        `
+      },
+      de: {
+        dir: "ltr",
+        title: "Nutzungsbedingungen",
+        privacy: "Datenschutzerklärung",
+        html: `
+          <p><strong>Zuletzt aktualisiert:</strong> 3. Dezember 2026</p>
+          <h2>1. Geltungsbereich</h2>
+          <p>Durch die Nutzung von MZF PDF stimmen Sie diesen Nutzungsbedingungen zu. Die App dient der schnellen und übersichtlichen Anzeige von PDF-Dokumenten auf Ihrem Gerät.</p>
+          <h2>2. Haftungsbeschränkung</h2>
+          <p>Die App wird „wie besehen“ bereitgestellt. Die Sicherung Ihrer lokalen Dateien liegt in Ihrer Verantwortung.</p>
+          <h2>3. Werbung und Käufe</h2>
+          <p>Die kostenlose Version kann Werbung enthalten; In-App-Käufe unterliegen den Bedingungen von Google Play Billing.</p>
+          <h2>4. Kontakt</h2>
+          <p>Support: <a href="mailto:muzafferozdemir96@gmail.com">muzafferozdemir96@gmail.com</a></p>
+        `
+      },
+      fr: {
+        dir: "ltr",
+        title: "Conditions d'Utilisation",
+        privacy: "Politique de Confidentialité",
+        html: `
+          <p><strong>Dernière mise à jour :</strong> 3 décembre 2026</p>
+          <h2>1. Objet</h2>
+          <p>En utilisant MZF PDF, vous acceptez les présentes Conditions d'Utilisation. L'application est fournie pour consulter des documents PDF rapidement et simplement sur votre appareil.</p>
+          <h2>2. Limitation de responsabilité</h2>
+          <p>L'application est fournie « en l'état ». La sauvegarde de vos fichiers locaux relève de votre responsabilité.</p>
+          <h2>3. Publicités et achats</h2>
+          <p>La version gratuite peut afficher des publicités ; les achats intégrés sont régis par Google Play Billing.</p>
+          <h2>4. Contact</h2>
+          <p>Support : <a href="mailto:muzafferozdemir96@gmail.com">muzafferozdemir96@gmail.com</a></p>
+        `
+      },
+      ar: {
+        dir: "rtl",
+        title: "شروط الاستخدام",
+        privacy: "سياسة الخصوصية",
+        html: `
+          <p><strong>آخر تحديث:</strong> 3 ديسمبر 2026</p>
+          <h2>1. النطاق</h2>
+          <p>باستخدامك لتطبيق MZF PDF، فإنك توافق على شروط الاستخدام هذه. يُقدَّم التطبيق لعرض مستندات PDF بسرعة وبساطة على جهازك.</p>
+          <h2>2. حدود المسؤولية</h2>
+          <p>يُقدَّم التطبيق "كما هو"، وتقع مسؤولية الاحتفاظ بنسخ احتياطية من ملفاتك المحلية على عاتق المستخدم.</p>
+          <h2>3. الإعلانات والمشتريات</h2>
+          <p>قد تعرض النسخة المجانية إعلانات؛ وتخضع عمليات الشراء داخل التطبيق لشروط Google Play Billing.</p>
+          <h2>4. التواصل</h2>
+          <p>الدعم: <a href="mailto:muzafferozdemir96@gmail.com">muzafferozdemir96@gmail.com</a></p>
+        `
+      },
+      hi: {
+        dir: "ltr",
+        title: "उपयोग की शर्तें",
+        privacy: "गोपनीयता नीति",
+        html: `
+          <p><strong>अंतिम अपडेट:</strong> 3 दिसंबर 2026</p>
+          <h2>1. दायरा</h2>
+          <p>MZF PDF का उपयोग करके आप इन उपयोग की शर्तों से सहमत होते हैं। यह ऐप आपके डिवाइस पर PDF दस्तावेज़ों को तेज़ और सरल तरीके से देखने के लिए प्रदान किया गया है।</p>
+          <h2>2. दायित्व की सीमा</h2>
+          <p>ऐप "जैसा है" के आधार पर प्रदान किया जाता है। आपकी स्थानीय फ़ाइलों का बैकअप लेना उपयोगकर्ता की ज़िम्मेदारी है।</p>
+          <h2>3. विज्ञापन और खरीदारी</h2>
+          <p>निःशुल्क संस्करण में विज्ञापन दिखाए जा सकते हैं; इन-ऐप खरीदारी Google Play Billing की शर्तों के अधीन है।</p>
+          <h2>4. संपर्क</h2>
+          <p>सहायता: <a href="mailto:muzafferozdemir96@gmail.com">muzafferozdemir96@gmail.com</a></p>
+        `
+      }
+    };
+
+    function setLang(lang) {
+      const item = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.body.dir = item.dir;
+      document.getElementById("page-title").textContent = item.title;
+      document.getElementById("terms-body").innerHTML = item.html;
+      const privacyLink = document.getElementById("privacy-link");
+      privacyLink.textContent = item.privacy;
+      privacyLink.href = `./privacy-policy.html?lang=${lang}`;
+      document.querySelectorAll(".lang-switch button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    setLang(translations[urlLang] ? urlLang : "tr");
+  </script>
 </body>
 </html>
